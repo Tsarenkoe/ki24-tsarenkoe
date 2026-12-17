@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тестування GET-запиту</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    input[type="url"] {
+      padding: 8px 10px;
+      font-size: 16px;
+    }
+    button[type="submit"] {
+      align-self: flex-start;
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button[type="submit"]:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    #status-message {
+      min-height: 24px;
+      color: #555;
+      font-weight: 500;
+      margin: 8px 0;
+    }
+    #result {
+      background: #f4f4f4;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 60px;
+    }
+  </style>
+  <script src="yz.js" defer></script>
+</head>
+<body>
+  <h1>Надсилання GET-запиту</h1>
+
+  <form id="request-form">
+    <label for="url-input">Введіть URL (з http:// або https://):</label>
+    <input
+      type="url"
+      id="url-input"
+      name="url"
+      placeholder="https://jsonplaceholder.typicode.com/posts/1"
+      required
+    >
+    <button type="submit" id="submit-btn">Надіслати запит</button>
+  </form>
+
+  <p id="status-message" aria-live="polite"></p>
+  <pre id="result"></pre>
+</body>
+</html>
